@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/no-gh-polling.sh\"",
+            "statusMessage": "Checking for GitHub polling",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
