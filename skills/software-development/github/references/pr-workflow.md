@@ -146,8 +146,8 @@ To create as a draft, add `"draft": true` to the JSON body.
 # One-shot check
 gh pr checks
 
-# Watch until all checks finish (polls every 10s)
-gh pr checks --watch
+# Wait for the verdict on events, never by polling GitHub (owner rule 2026-12-05)
+pr-wait <owner/repo> <pr> --until ci --workflow <name>
 ```
 
 **With git + curl:**

@@ -1,5 +1,13 @@
 # Hermes Agent - Development Guide
 
+## Never poll GitHub
+
+No agent or session (Claude, Codex, containers, CI machines) and no script may ever poll GitHub. Polling exhausted the shared 5,000/h API limit (owner rule 2026-12-05).
+
+- Wait for a verdict, CI, a merge or a posted review only through `pr-wait <owner/repo> <pr> --until verdict|ci|merged|review-posted|check:<name>`; `--until ci` also needs `--workflow <name>` or `PR_WAIT_CI_WORKFLOW`. It follows the LehtiLens receiver's event stream (https://lehtilens.arkki.app/pr-events) and makes no GitHub call while the stream is up. Install: Lehti-AI/lehtilens `packages/pr-events/README.md`. One-shot reads (`gh pr view`, `gh api`) are fine.
+- Forbidden in every form: `gh run watch`, `gh pr checks --watch`, `watch` around a GitHub call, and any `while`/`until`/`for` loop that sleeps around `gh`, `curl api.github.com` or `git ls-remote`.
+- Never write a new wait mechanism. Claude Code and Codex run `.claude/hooks/no-gh-polling.sh` on every Bash call (PreToolUse), and CI runs `scripts/ci/check-no-github-polling.sh` where a repo carries it (this fork runs no CI).
+
 For AI coding assistants and developers working on hermes-agent. This root file is a hub: what
 applies everywhere, then a routing table. Each area's `AGENTS.md` loads automatically when you work
 in that directory; read it before editing there. `python scripts/check` caps this file at 12k chars
